@@ -1,0 +1,8 @@
+name: hermes-vault
+version: 1.0.0
+description: Markdown memory for Hermes with a vault skill, an index, and local Git history.
+provides_tools:
+  - vault_info
+provides_hooks:
+  - post_llm_call
+  - on_session_end
