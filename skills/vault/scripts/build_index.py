@@ -56,8 +56,7 @@ DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 def read_page(path: Path) -> str:
-    text = path.read_text(encoding="utf-8", errors="replace")
-    return text.removeprefix("﻿").replace("\r\n", "\n")
+    return path.read_text(encoding="utf-8-sig", errors="replace")
 
 
 def frontmatter(content: str) -> str | None:

@@ -183,6 +183,8 @@ class VaultCommitAcceptance(unittest.TestCase):
 
         def edit():
             self.add_source("fixture-link")
+            source = self.vault / "sources/fixture-link.md"
+            source.write_text(source.read_text(encoding="utf-8"), encoding="utf-8-sig")
             with topic.open("a", encoding="utf-8") as file:
                 file.write("\n[[sources/fixture-link.md]]\n")
             subprocess.run(
@@ -201,6 +203,7 @@ class VaultCommitAcceptance(unittest.TestCase):
         self.assertIn(request, body)
         self.assertIn("Session: fixture-save\nPlatform: discord", body)
         self.assertEqual(git(self.vault, "log", "-1", "--format=%cn <%ce>"), "Hermes <hermes@localhost>")
+        self.assertIn("[[sources/fixture-link.md|fixture-link]]", git(self.vault, "show", "HEAD:index.md"))
         self.index("--check")
         git(self.vault, "revert", "--no-edit", "HEAD")
         self.assertEqual(git(self.vault, "rev-parse", "HEAD^{tree}"), before)
